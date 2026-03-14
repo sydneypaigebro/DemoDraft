@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streaming Platforms — CTV Platform Directory</title>
+  <style>
+    /* Design system - consistent with platform profile pages */
+    :root {
+      --page-bg: #080d14;
+      --surface: #0e151d;
+      --card-bg: #141c28;
+      --card-bg-elevated: #1b2534;
+      --sidebar-bg: #0c121b;
+      --text: #e6eaf0;
+      --text-muted: #94a1b3;
+      --text-light: #5c6b7e;
+      --border: #1c2736;
+      --card-border: #2a364c;
+      --card-border-strong: #3a4a62;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+      --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-section: 0 1px 8px rgba(0, 0, 0, 0.2);
+      --shadow-sticky: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --accent: #7d9fc4;
+      --accent-violet: #8f92c4;
+      --accent-teal: #6d9a9d;
+      --accent-soft: rgba(125, 159, 196, 0.12);
+      --accent-violet-soft: rgba(143, 146, 196, 0.1);
+      --accent-teal-soft: rgba(109, 154, 157, 0.1);
+      --tag-bg: rgba(255, 255, 255, 0.05);
+      --pill-model-bg: rgba(18, 26, 38, 0.95);
+      --pill-model-border: rgba(109, 154, 157, 0.3);
+      --pill-outline-border: rgba(58, 74, 98, 0.9);
+      --pill-meta-bg: rgba(143, 146, 196, 0.08);
+      --pill-meta-border: rgba(143, 146, 196, 0.2);
+      --content-width: 1200px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--page-bg);
+      min-height: 100vh;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-logo {
+      padding: 0 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo .name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .sidebar-logo .tagline { font-size: 0.65rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+    .sidebar-badge {
+      margin: 1rem 1.25rem 0;
+      padding: 0.3rem 0.65rem;
+      background: var(--pill-meta-bg);
+      border: 1px solid var(--pill-meta-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-violet);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+    .sidebar nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+    .nav-group { margin-bottom: 1.25rem; }
+    .nav-group:last-child { margin-bottom: 0; }
+    .nav-group-label {
+      padding: 0 1.25rem 0.4rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      padding: 0.55rem 1.25rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-left: 3px solid transparent;
+      border-radius: 0 4px 4px 0;
+      transition: color 0.2s ease-out, background 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    .sidebar nav a:hover { color: var(--text); background: var(--accent-soft); }
+    .sidebar nav a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+    .sidebar nav a:active { background: rgba(125, 159, 196, 0.18); }
+    .sidebar nav a.active {
+      color: var(--text);
+      font-weight: 500;
+      border-left-color: var(--accent-violet);
+      background: var(--accent-violet-soft);
+      box-shadow: inset 0 0 0 1px rgba(143, 146, 196, 0.1);
+    }
+    .sidebar nav a.parent {
+      color: var(--text);
+      font-weight: 500;
+      border-left-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-footer .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .sidebar-footer .user { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      min-width: 0;
+      padding: 3rem 2rem 4rem;
+    }
+
+    .page-header {
+      max-width: var(--content-width);
+      margin: 0 auto 2.5rem;
+      width: 100%;
+    }
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+    .page-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 50ch;
+    }
+
+    .info-section {
+      max-width: var(--content-width);
+      margin: 0 auto 2rem;
+      width: 100%;
+      padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-section);
+    }
+    .info-section-title {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .info-section-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    /* Search bar */
+    .search-bar {
+      max-width: var(--content-width);
+      margin: 0 auto 1.5rem;
+      width: 100%;
+    }
+    .search-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s;
+    }
+    .search-input::placeholder {
+      color: var(--text-light);
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .search-input:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(125, 159, 196, 0.25); }
+
+    /* Filter bar */
+    .filter-bar {
+      max-width: var(--content-width);
+      margin: 0 auto 2rem;
+      width: 100%;
+    }
+    .filter-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: color 0.2s ease-out, background 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    .filter-btn:hover {
+      color: var(--text);
+      background: var(--card-bg-elevated);
+      border-color: var(--card-border-strong);
+    }
+    .filter-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(125, 159, 196, 0.3); }
+    .filter-btn:active { background: var(--card-bg); }
+    .filter-btn.active {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* Platform grid */
+    .platform-grid {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .platform-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card-bg-elevated);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--card-border-strong);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease-out, box-shadow 0.22s ease-out, transform 0.22s ease-out;
+    }
+    .platform-card:not(:hover):not(:focus-visible) {
+      border-top-color: rgba(255, 255, 255, 0.04);
+    }
+    .platform-card:hover,
+    .platform-card:focus-visible {
+      border-color: rgba(109, 154, 157, 0.5);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-1px);
+    }
+    .platform-card:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-card);
+    }
+    .platform-card.hidden {
+      display: none;
+    }
+
+    .platform-card-logo {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      transition: border-color 0.22s ease-out, background 0.22s ease-out;
+    }
+    .platform-card:hover .platform-card-logo,
+    .platform-card:focus-visible .platform-card-logo {
+      border-color: var(--card-border-strong);
+      background: var(--accent-soft);
+    }
+
+    .platform-card-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .platform-card-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .platform-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--card-border);
+    }
+    .platform-card-meta-item {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+    .platform-card-meta-item strong {
+      font-weight: 500;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .platform-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .platform-card-tag {
+      padding: 0.28rem 0.65rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      background: var(--pill-model-bg);
+      border: 1px solid var(--pill-model-border);
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 1rem;
+      }
+      .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0.5rem;
+      }
+      .sidebar nav a { padding: 0.5rem 0.75rem; }
+      .main { padding: 2rem 1.5rem 3rem; }
+      .platform-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.25rem;
+      }
+    }
+    @media (max-width: 560px) {
+      .platform-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-title { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <a href="index.html" style="text-decoration: none; color: inherit;">
+          <div class="name">The Streaming Platform Index</div>
+          <div class="tagline">Digital Advertising & Ad Tech</div>
+        </a>
+      </div>
+      <div class="sidebar-badge">Media Buyer · Advertiser</div>
+      <nav>
+        <div class="nav-group">
+          <div class="nav-group-label">Explore</div>
+          <a href="index.html">Overview</a>
+          <a href="publisher-network.html">Web of Ad Tech</a>
+          <a href="streaming-platforms.html" class="active" aria-current="page">Streaming Platforms</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Learn</div>
+          <a href="#">Ad Formats</a>
+          <a href="#">Measurement</a>
+          <a href="#">Programmatic</a>
+          <a href="#">Glossary</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Info</div>
+          <a href="#">About</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar">U</div>
+        <div class="user">Media Buyer</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <h1 class="page-title">Streaming Platforms</h1>
+        <p class="page-subtitle">Explore major CTV streaming platforms used by advertisers and media buyers</p>
+      </header>
+
+      <section class="info-section">
+        <h2 class="info-section-title">How to Use This Platform Library</h2>
+        <p class="info-section-text">This library provides advertiser-focused profiles of major connected TV streaming platforms. Each profile includes information about audience demographics, content identity, ad opportunities, viewer experience, and advertiser fit. Click a platform card below to view the full profile.</p>
+      </section>
+
+      <div class="search-bar">
+        <div class="search-wrap">
+          <input type="text" class="search-input" id="platform-search" placeholder="Search platforms by name..." aria-label="Search platforms">
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-label">Filter by type</div>
+        <div class="filter-buttons">
+          <button type="button" class="filter-btn active" data-filter="all">All Platforms</button>
+          <button type="button" class="filter-btn" data-filter="fast">FAST</button>
+          <button type="button" class="filter-btn" data-filter="avod">AVOD</button>
+          <button type="button" class="filter-btn" data-filter="svod">SVOD</button>
+          <button type="button" class="filter-btn" data-filter="live-tv">Live TV</button>
+          <button type="button" class="filter-btn" data-filter="hybrid">Hybrid</button>
+        </div>
+      </div>
+
+      <div class="platform-grid">
+        <a href="samsung.html" class="platform-card" data-filter="fast avod" data-search="Samsung TV Plus">
+          <div class="platform-card-logo">STV</div>
+          <div class="platform-card-name">Samsung TV Plus</div>
+          <p class="platform-card-desc">Free FAST service pre-loaded on Samsung smart TVs. 100M+ viewers. Linear channels and on-demand.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Samsung Electronics</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>FAST / AVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">FAST</span>
+            <span class="platform-card-tag">AVOD</span>
+            <span class="platform-card-tag">Device-Native</span>
+          </div>
+        </a>
+
+        <a href="directv.html" class="platform-card" data-filter="live-tv" data-search="DirecTV Stream">
+          <div class="platform-card-logo">DIR</div>
+          <div class="platform-card-name">DirecTV Stream</div>
+          <p class="platform-card-desc">Virtual pay-TV with live channels, sports, and premium. Cord-cutter alternative to cable.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>DirecTV</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>vMVPD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">vMVPD</span>
+            <span class="platform-card-tag">Live TV</span>
+            <span class="platform-card-tag">Sports</span>
+          </div>
+        </a>
+
+        <a href="spectrum.html" class="platform-card" data-filter="live-tv" data-search="Spectrum TV">
+          <div class="platform-card-logo">SPC</div>
+          <div class="platform-card-name">Spectrum TV</div>
+          <p class="platform-card-desc">Charter cable + streaming. Live TV, on-demand, app-based. For Spectrum subscribers.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Charter Communications</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>Cable + OTT</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">Cable + OTT</span>
+            <span class="platform-card-tag">Live TV</span>
+          </div>
+        </a>
+
+        <a href="disneyplus.html" class="platform-card" data-filter="svod" data-search="Disney+">
+          <div class="platform-card-logo">D+</div>
+          <div class="platform-card-name">Disney+</div>
+          <p class="platform-card-desc">Marvel, Star Wars, Pixar, Disney. 150M+ subs. Ad-supported tier. Family-safe, premium.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Walt Disney Company</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>SVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes (tier)</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">SVOD</span>
+            <span class="platform-card-tag">Ad-Supported Tier</span>
+            <span class="platform-card-tag">Premium</span>
+          </div>
+        </a>
+
+        <a href="hulu.html" class="platform-card" data-filter="avod hybrid" data-search="Hulu">
+          <div class="platform-card-logo">Hulu</div>
+          <div class="platform-card-name">Hulu</div>
+          <p class="platform-card-desc">Next-day TV, originals, FX. 50M+ subs. Ad-supported core. Strong current TV audience.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Walt Disney Company</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>AVOD / SVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">AVOD</span>
+            <span class="platform-card-tag">Next-Day TV</span>
+            <span class="platform-card-tag">Originals</span>
+          </div>
+        </a>
+
+        <a href="rokuchannel.html" class="platform-card" data-filter="fast avod" data-search="The Roku Channel Roku">
+          <div class="platform-card-logo">Roku</div>
+          <div class="platform-card-name">The Roku Channel</div>
+          <p class="platform-card-desc">Roku's free O&O channel. 80M+ accounts. Linear + on-demand. No subscription.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Roku Inc.</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>FAST / AVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">FAST</span>
+            <span class="platform-card-tag">AVOD</span>
+            <span class="platform-card-tag">Roku Ecosystem</span>
+          </div>
+        </a>
+
+        <a href="peacock.html" class="platform-card" data-filter="avod hybrid" data-search="Peacock">
+          <div class="platform-card-logo">P</div>
+          <div class="platform-card-name">Peacock</div>
+          <p class="platform-card-desc">NBCUniversal streamer. Free tier + premium. NBC, Bravo, USA. Olympics, WWE, sports.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>NBCUniversal</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>AVOD / SVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">AVOD</span>
+            <span class="platform-card-tag">Free Tier</span>
+            <span class="platform-card-tag">Sports</span>
+          </div>
+        </a>
+
+        <a href="paramountplus.html" class="platform-card" data-filter="svod" data-search="Paramount+ Paramount">
+          <div class="platform-card-logo">P+</div>
+          <div class="platform-card-name">Paramount+</div>
+          <p class="platform-card-desc">CBS, Paramount, Showtime. NFL, Champions League. Ad-supported Essential tier.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Paramount Global</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>SVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes (tier)</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">SVOD</span>
+            <span class="platform-card-tag">Sports</span>
+            <span class="platform-card-tag">News</span>
+          </div>
+        </a>
+
+        <a href="discoveryplus.html" class="platform-card" data-filter="svod" data-search="Discovery+ Discovery">
+          <div class="platform-card-logo">Dsc</div>
+          <div class="platform-card-name">Discovery+</div>
+          <p class="platform-card-desc">HGTV, Food Network, TLC, Discovery. 25M+ subs. Lifestyle, reality. Female skew.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Warner Bros. Discovery</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>SVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes (tier)</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">SVOD</span>
+            <span class="platform-card-tag">Lifestyle</span>
+            <span class="platform-card-tag">Unscripted</span>
+          </div>
+        </a>
+
+        <a href="pluto.html" class="platform-card" data-filter="fast avod" data-search="Pluto TV">
+          <div class="platform-card-logo">Pluto</div>
+          <div class="platform-card-name">Pluto TV</div>
+          <p class="platform-card-desc">Paramount's free FAST. 250+ linear channels. 80M+ MAUs. No subscription. Linear-like.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Paramount Global</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>FAST / AVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">FAST</span>
+            <span class="platform-card-tag">AVOD</span>
+            <span class="platform-card-tag">Linear</span>
+          </div>
+        </a>
+
+        <a href="tubi.html" class="platform-card" data-filter="fast avod" data-search="Tubi">
+          <div class="platform-card-logo">Tubi</div>
+          <div class="platform-card-name">Tubi</div>
+          <p class="platform-card-desc">Fox-owned free streamer. 70M+ MAUs. Movies and TV, no subscription. Cost-efficient CTV.</p>
+          <div class="platform-card-meta">
+            <div class="platform-card-meta-item"><strong>Owner</strong>Fox Corporation</div>
+            <div class="platform-card-meta-item"><strong>Model</strong>FAST / AVOD</div>
+            <div class="platform-card-meta-item"><strong>Ad Supported</strong>Yes</div>
+          </div>
+          <div class="platform-card-tags">
+            <span class="platform-card-tag">FAST</span>
+            <span class="platform-card-tag">AVOD</span>
+            <span class="platform-card-tag">Broad Reach</span>
+          </div>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var searchInput = document.getElementById('platform-search');
+      var cards = document.querySelectorAll('.platform-card');
+      var activeFilter = 'all';
+
+      function updateVisibility() {
+        var query = (searchInput && searchInput.value) ? searchInput.value.trim().toLowerCase() : '';
+        var filterTags = (activeFilter === 'all') ? null : activeFilter;
+
+        cards.forEach(function(card) {
+          var searchMatch = !query || (card.getAttribute('data-search') || card.textContent).toLowerCase().indexOf(query) >= 0;
+          var filterMatch = !filterTags || (card.getAttribute('data-filter') || '').split(/\s+/).indexOf(filterTags) >= 0;
+          card.classList.toggle('hidden', !(searchMatch && filterMatch));
+        });
+      }
+
+      filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          activeFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          updateVisibility();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', updateVisibility);
+      }
+    })();
+  </script>
+</body>
+</html>

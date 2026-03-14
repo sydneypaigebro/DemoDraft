@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web of Ad Tech — Ad Tech Ecosystem Map</title>
+  <style>
+    :root {
+      --page-bg: #080d14;
+      --surface: #0e151d;
+      --card-bg: #141c28;
+      --card-bg-elevated: #1b2534;
+      --sidebar-bg: #0c121b;
+      --text: #e6eaf0;
+      --text-muted: #94a1b3;
+      --text-light: #5c6b7e;
+      --border: #1c2736;
+      --card-border: #2a364c;
+      --card-border-strong: #3a4a62;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+      --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-section: 0 1px 8px rgba(0, 0, 0, 0.2);
+      --accent: #7d9fc4;
+      --accent-violet: #8f92c4;
+      --accent-teal: #6d9a9d;
+      --accent-soft: rgba(125, 159, 196, 0.12);
+      --accent-violet-soft: rgba(143, 146, 196, 0.1);
+      --accent-teal-soft: rgba(109, 154, 157, 0.1);
+      --pill-outline-border: rgba(58, 74, 98, 0.9);
+      --pill-meta-bg: rgba(143, 146, 196, 0.08);
+      --pill-meta-border: rgba(143, 146, 196, 0.2);
+      --content-width: 1200px;
+      --section-gap: 2.5rem;
+      --font-body: 0.9375rem;
+      --font-body-sm: 0.875rem;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: var(--font-body);
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--page-bg);
+      min-height: 100vh;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-logo {
+      padding: 0 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo .name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .sidebar-logo .tagline { font-size: 0.65rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+    .sidebar-badge {
+      margin: 1rem 1.25rem 0;
+      padding: 0.3rem 0.65rem;
+      background: var(--pill-meta-bg);
+      border: 1px solid var(--pill-meta-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-violet);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+    .sidebar nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+    .nav-group { margin-bottom: 1.25rem; }
+    .nav-group:last-child { margin-bottom: 0; }
+    .nav-group-label {
+      padding: 0 1.25rem 0.4rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      padding: 0.55rem 1.25rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-left: 3px solid transparent;
+      border-radius: 0 4px 4px 0;
+      transition: color 0.2s ease-out, background 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    .sidebar nav a:hover { color: var(--text); background: var(--accent-soft); }
+    .sidebar nav a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+    .sidebar nav a:active { background: rgba(125, 159, 196, 0.18); }
+    .sidebar nav a.active {
+      color: var(--text);
+      font-weight: 500;
+      border-left-color: var(--accent-violet);
+      background: var(--accent-violet-soft);
+      box-shadow: inset 0 0 0 1px rgba(143, 146, 196, 0.1);
+    }
+    .sidebar nav a.parent {
+      color: var(--text);
+      font-weight: 500;
+      border-left-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-footer .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .sidebar-footer .user { font-size: 0.85rem; color: var(--text-muted); }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-bg);
+      min-width: 0;
+    }
+
+    .page-hero {
+      background: linear-gradient(180deg, var(--card-bg) 0%, var(--surface) 100%);
+      border-bottom: 1px solid var(--card-border-strong);
+      padding: 2.5rem 1.5rem 2.25rem;
+      box-shadow: var(--shadow-section);
+    }
+    .page-hero-inner {
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+    .page-hero-eyebrow {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .page-hero-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .page-hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+
+    .content {
+      flex: 1;
+      padding: var(--section-gap) 1.5rem 4rem;
+      overflow-x: hidden;
+      background: var(--surface);
+    }
+    .content-inner {
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    .intro-text {
+      font-size: var(--font-body);
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 65ch;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
+      padding-left: 0.75rem;
+      border-bottom: 1px solid var(--card-border);
+      border-left: 2px solid var(--accent-teal);
+    }
+
+    /* --- The Ad Tech Ecosystem (web / flow map) --- */
+    .ecosystem-section {
+      margin-top: 2.5rem;
+    }
+    .ecosystem-section .section-label {
+      margin-bottom: 1.75rem;
+    }
+    .ecosystem-canvas {
+      position: relative;
+      min-height: 640px;
+      background: linear-gradient(145deg, rgba(12, 18, 27, 0.6) 0%, rgba(8, 13, 20, 0.9) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 2rem;
+      overflow: hidden;
+    }
+    .ecosystem-canvas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(143, 146, 196, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .ecosystem-canvas .flow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ecosystem-canvas .flow-svg path {
+      fill: none;
+      stroke: rgba(143, 146, 196, 0.2);
+      stroke-width: 1;
+      stroke-dasharray: 6 8;
+      stroke-linecap: round;
+    }
+    .ecosystem-canvas .flow-svg .flow-main {
+      stroke: rgba(143, 146, 196, 0.25);
+      stroke-width: 1.5;
+    }
+    .ecosystem-canvas .flow-svg .flow-support {
+      stroke: rgba(143, 146, 196, 0.12);
+      stroke-width: 0.75;
+      stroke-dasharray: 4 6;
+    }
+    .ecosystem-map {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      grid-template-rows: auto minmax(280px, 1fr);
+      gap: 1.5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: 560px;
+    }
+    .ecosystem-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(20, 28, 40, 0.5);
+      position: relative;
+    }
+    .ecosystem-zone.zone-demand {
+      grid-row: 2;
+      border-color: rgba(125, 159, 196, 0.25);
+      background: rgba(125, 159, 196, 0.04);
+      border-right-color: rgba(125, 159, 196, 0.35);
+      box-shadow: 2px 0 0 0 rgba(125, 159, 196, 0.08);
+    }
+    .ecosystem-zone.zone-exchange {
+      grid-column: 2;
+      grid-row: 2;
+      justify-content: center;
+      gap: 1.5rem;
+      border-color: rgba(143, 146, 196, 0.35);
+      background: rgba(143, 146, 196, 0.06);
+      align-self: stretch;
+      box-shadow: 0 0 0 1px rgba(143, 146, 196, 0.06);
+    }
+    .ecosystem-zone.zone-supply {
+      grid-row: 2;
+      border-color: rgba(109, 154, 157, 0.25);
+      background: rgba(109, 154, 157, 0.04);
+      border-left-color: rgba(109, 154, 157, 0.35);
+      box-shadow: -2px 0 0 0 rgba(109, 154, 157, 0.08);
+    }
+    .ecosystem-zone.zone-support {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom-color: rgba(143, 146, 196, 0.2);
+    }
+    .ecosystem-hub-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-violet);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+    .ecosystem-zone-label {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-light);
+      margin-bottom: 0.25rem;
+    }
+    .zone-demand .ecosystem-zone-label { color: var(--accent); }
+    .zone-exchange .ecosystem-zone-label { color: var(--accent-violet); }
+    .zone-supply .ecosystem-zone-label { color: var(--accent-teal); }
+
+    .ecosystem-node {
+      background: var(--card-bg-elevated);
+      border: 1px solid var(--card-border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      transition: border-color 0.22s, box-shadow 0.22s, transform 0.2s;
+      position: relative;
+    }
+    .ecosystem-node:not(:hover) { border-top-color: rgba(255, 255, 255, 0.05); }
+    .ecosystem-node:hover {
+      border-color: rgba(143, 146, 196, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .zone-exchange .ecosystem-node {
+      flex: 1;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .zone-exchange .ecosystem-node.Node-central {
+      background: linear-gradient(180deg, var(--card-bg-elevated) 0%, rgba(27, 37, 52, 0.9) 100%);
+      border-color: var(--accent-violet);
+      border-width: 1.5px;
+    }
+    .ecosystem-node-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .ecosystem-node-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .node-companies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .node-company {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .ecosystem-map {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        min-height: auto;
+      }
+      .ecosystem-zone { grid-column: 1 !important; grid-row: auto !important; }
+      .ecosystem-zone.zone-demand,
+      .ecosystem-zone.zone-supply { box-shadow: none; }
+      .ecosystem-zone.zone-support {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ecosystem-canvas { min-height: auto; }
+      .ecosystem-canvas .flow-svg { display: none; }
+    }
+    @media (max-width: 560px) {
+      .ecosystem-canvas { padding: 1.25rem; min-height: auto; }
+      .ecosystem-zone.zone-support { grid-template-columns: 1fr; }
+    }
+
+    .page-footer {
+      max-width: var(--content-width);
+      margin: 2.5rem auto 0;
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .page-footer .footer-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .page-footer .footer-tagline {
+      font-size: 0.65rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 1rem;
+      }
+      .sidebar nav { display: flex; flex-wrap: wrap; padding: 0.5rem; }
+      .sidebar nav a { padding: 0.5rem 0.75rem; }
+      .content { padding: var(--section-gap) 1.5rem 3rem; }
+      .ecosystem-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .page-hero-title { font-size: 1.85rem; }
+      .page-hero { padding: 1.75rem 1rem 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <a href="index.html" style="text-decoration: none; color: inherit;">
+          <div class="name">The Streaming Platform Index</div>
+          <div class="tagline">Digital Advertising & Ad Tech</div>
+        </a>
+      </div>
+      <div class="sidebar-badge">Media Buyer · Advertiser</div>
+      <nav>
+        <div class="nav-group">
+          <div class="nav-group-label">Explore</div>
+          <a href="index.html">Overview</a>
+          <a href="publisher-network.html" class="active" aria-current="page">Web of Ad Tech</a>
+          <a href="streaming-platforms.html">Streaming Platforms</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Learn</div>
+          <a href="#">Ad Formats</a>
+          <a href="#">Measurement</a>
+          <a href="#">Programmatic</a>
+          <a href="#">Glossary</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Info</div>
+          <a href="#">About</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar">U</div>
+        <div class="user">Media Buyer</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-hero">
+        <div class="page-hero-inner">
+          <div class="page-hero-eyebrow">Ecosystem Map</div>
+          <h1 class="page-hero-title">Web of Ad Tech</h1>
+          <p class="page-hero-subtitle">How the major categories in digital advertising connect and work together</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="content-inner">
+          <p class="intro-text">
+            The ad tech ecosystem is a network of platforms, data, and services that enable programmatic advertising. Each category has a distinct role—buy-side, sell-side, data, or infrastructure—and they connect to move ads from advertiser to audience.
+          </p>
+
+          <section class="ecosystem-section">
+            <div class="section-label">The Ad Tech Ecosystem</div>
+            <div class="ecosystem-canvas">
+              <svg class="flow-svg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet">
+                <path class="flow-main" d="M 100 400 Q 300 400 550 400 T 1000 400"/>
+                <path class="flow-support" d="M 180 200 L 180 350"/>
+                <path class="flow-support" d="M 550 200 L 550 350"/>
+                <path class="flow-support" d="M 920 200 L 920 350"/>
+              </svg>
+              <div class="ecosystem-map">
+                <div class="ecosystem-zone zone-support">
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Data Providers</div>
+                    <p class="ecosystem-node-desc">Companies that supply audience and intent data for targeting. First-party, second-party, or third-party data fuels segmentation and enrichment on the buy side.</p>
+                    <div class="node-companies">
+                      <span class="node-company">LiveRamp</span>
+                      <span class="node-company">Experian</span>
+                      <span class="node-company">TransUnion</span>
+                      <span class="node-company">Oracle</span>
+                    </div>
+                  </div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Identity &amp; Measurement</div>
+                    <p class="ecosystem-node-desc">Solutions that resolve identity across devices and measure campaign performance. Help answer who saw an ad and what drove results.</p>
+                    <div class="node-companies">
+                      <span class="node-company">LiveRamp</span>
+                      <span class="node-company">Nielsen</span>
+                      <span class="node-company">Comscore</span>
+                      <span class="node-company">VideoAmp</span>
+                      <span class="node-company">iSpot</span>
+                    </div>
+                  </div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Verification &amp; Brand Safety</div>
+                    <p class="ecosystem-node-desc">Services that verify ads are viewable, seen by humans, and placed in suitable content. Help protect brand reputation and reduce fraud.</p>
+                    <div class="node-companies">
+                      <span class="node-company">DoubleVerify</span>
+                      <span class="node-company">IAS</span>
+                      <span class="node-company">HUMAN</span>
+                    </div>
+                  </div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Creative &amp; Dynamic Creative</div>
+                    <p class="ecosystem-node-desc">Tools that deliver and personalize creative in real time. Assemble the right message for the right audience at the moment of impression.</p>
+                    <div class="node-companies">
+                      <span class="node-company">Innovid</span>
+                      <span class="node-company">Celtra</span>
+                      <span class="node-company">Flashtalking</span>
+                    </div>
+                  </div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Retail Media Networks</div>
+                    <p class="ecosystem-node-desc">Ad inventory sold by retailers on their owned properties. Offer shopper data and closed-loop attribution to brands.</p>
+                    <div class="node-companies">
+                      <span class="node-company">Amazon Ads</span>
+                      <span class="node-company">Walmart Connect</span>
+                      <span class="node-company">Roundel</span>
+                      <span class="node-company">Instacart Ads</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ecosystem-zone zone-demand">
+                  <div class="ecosystem-zone-label">Demand</div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Demand-Side Platforms (DSPs)</div>
+                    <p class="ecosystem-node-desc">Platforms used by advertisers and agencies to buy media programmatically across publishers and inventory sources.</p>
+                    <div class="node-companies">
+                      <span class="node-company">The Trade Desk</span>
+                      <span class="node-company">DV360</span>
+                      <span class="node-company">Amazon DSP</span>
+                    </div>
+                  </div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Ad Servers</div>
+                    <p class="ecosystem-node-desc">Systems that manage ad delivery, tracking, creative serving, and campaign execution across channels.</p>
+                    <div class="node-companies">
+                      <span class="node-company">Google Ad Manager</span>
+                      <span class="node-company">Innovid</span>
+                      <span class="node-company">Flashtalking</span>
+                      <span class="node-company">Extreme Reach</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ecosystem-zone zone-exchange">
+                  <div class="ecosystem-hub-label">Digital Advertising Ecosystem</div>
+                  <div class="ecosystem-zone-label">Transaction Layer</div>
+                  <div class="ecosystem-node Node-central">
+                    <div class="ecosystem-node-title">Exchanges &amp; Marketplaces</div>
+                    <p class="ecosystem-node-desc">Where buyers and sellers meet. Real-time auctions connect bids from DSPs to inventory from SSPs.</p>
+                    <div class="node-companies">
+                      <span class="node-company">Xandr</span>
+                      <span class="node-company">Magnite</span>
+                      <span class="node-company">Index Exchange</span>
+                      <span class="node-company">OpenX</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ecosystem-zone zone-supply">
+                  <div class="ecosystem-zone-label">Supply</div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Supply-Side Platforms (SSPs)</div>
+                    <p class="ecosystem-node-desc">Platforms used by publishers to package, optimize, and sell inventory to buyers.</p>
+                    <div class="node-companies">
+                      <span class="node-company">Magnite</span>
+                      <span class="node-company">PubMatic</span>
+                      <span class="node-company">OpenX</span>
+                      <span class="node-company">Index Exchange</span>
+                    </div>
+                  </div>
+                  <div class="ecosystem-node">
+                    <div class="ecosystem-node-title">Publishers / Media Owners</div>
+                    <p class="ecosystem-node-desc">Companies that own ad inventory—websites, apps, CTV. They work with SSPs or directly with buyers to monetize their audiences.</p>
+                    <div class="node-companies">
+                      <span class="node-company">Disney</span>
+                      <span class="node-company">NBCUniversal</span>
+                      <span class="node-company">Warner Bros. Discovery</span>
+                      <span class="node-company">Roku</span>
+                      <span class="node-company">Fox</span>
+                      <span class="node-company">Paramount</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <div class="footer-name">The Streaming Platform Index</div>
+            <div class="footer-tagline">CTV and ad tech insights for advertisers and media buyers</div>
+          </footer>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

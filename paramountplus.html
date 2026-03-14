@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TEMPLATE: Update title with platform name -->
+  <title>Paramount+ — CTV Platform Overview for Advertisers</title>
+  <style>
+    /* Design system - premium streaming intelligence */
+    :root {
+      --page-bg: #080d14;
+      --surface: #0e151d;
+      --card-bg: #141c28;
+      --card-bg-elevated: #1b2534;
+      --sidebar-bg: #0c121b;
+      --text: #e6eaf0;
+      --text-muted: #94a1b3;
+      --text-light: #5c6b7e;
+      --border: #1c2736;
+      --card-border: #2a364c;
+      --card-border-strong: #3a4a62;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+      --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-section: 0 1px 8px rgba(0, 0, 0, 0.2);
+      --shadow-sticky: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --accent: #7d9fc4;
+      --accent-violet: #8f92c4;
+      --accent-teal: #6d9a9d;
+      --accent-soft: rgba(125, 159, 196, 0.12);
+      --accent-violet-soft: rgba(143, 146, 196, 0.1);
+      --accent-teal-soft: rgba(109, 154, 157, 0.1);
+      --tag-bg: rgba(255, 255, 255, 0.05);
+      --tag-text: #94a1b3;
+      --pill-model-bg: rgba(18, 26, 38, 0.95);
+      --pill-model-border: rgba(109, 154, 157, 0.3);
+      --pill-outline-border: rgba(58, 74, 98, 0.9);
+      --pill-meta-bg: rgba(143, 146, 196, 0.08);
+      --pill-meta-border: rgba(143, 146, 196, 0.2);
+      --content-width: 760px;
+      --section-gap: 2.5rem;
+      /* Typography scale */
+      --font-body: 0.9375rem;
+      --font-body-sm: 0.875rem;
+      --font-label: 0.625rem;
+      --line-body: 1.7;
+      --line-tight: 1.5;
+      --section-gap-lg: 3rem;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: var(--font-body);
+      line-height: var(--line-body);
+      color: var(--text);
+      background: var(--page-bg);
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-logo {
+      padding: 0 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo .name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .sidebar-logo .tagline { font-size: 0.65rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+    .sidebar-badge {
+      margin: 1rem 1.25rem 0;
+      padding: 0.3rem 0.65rem;
+      background: var(--pill-meta-bg);
+      border: 1px solid var(--pill-meta-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-violet);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+    .sidebar nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+    .nav-group { margin-bottom: 1.25rem; }
+    .nav-group:last-child { margin-bottom: 0; }
+    .nav-group-label {
+      padding: 0 1.25rem 0.4rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      padding: 0.55rem 1.25rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-left: 3px solid transparent;
+      border-radius: 0 4px 4px 0;
+      transition: color 0.2s ease-out, background 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    .sidebar nav a:hover { color: var(--text); background: var(--accent-soft); }
+    .sidebar nav a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+    .sidebar nav a:active { background: rgba(125, 159, 196, 0.18); }
+    .sidebar nav a.active {
+      color: var(--text);
+      font-weight: 500;
+      border-left-color: var(--accent-violet);
+      background: var(--accent-violet-soft);
+      box-shadow: inset 0 0 0 1px rgba(143, 146, 196, 0.1);
+    }
+    .sidebar nav a.parent {
+      color: var(--text);
+      font-weight: 500;
+      border-left-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-footer .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .sidebar-footer .user { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-bg);
+      min-width: 0;
+    }
+
+    /* Platform hero - lava lamp background, typography-led */
+    .platform-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--card-bg) 0%, var(--surface) 100%);
+      border-bottom: 1px solid var(--card-border-strong);
+      padding: 2.5rem 1.5rem 2.75rem;
+      box-shadow: var(--shadow-section);
+    }
+    .platform-hero-lava {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .platform-hero-lava-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.5;
+    }
+    .platform-hero-lava-blob-1 {
+      width: 320px;
+      height: 320px;
+      background: rgba(28, 37, 50, 0.9);
+      top: -80px;
+      left: -60px;
+      animation: lava-float-1 7s ease-in-out infinite;
+    }
+    .platform-hero-lava-blob-2 {
+      width: 280px;
+      height: 280px;
+      background: rgba(54, 68, 84, 0.85);
+      top: 20%;
+      right: -40px;
+      animation: lava-float-2 8s ease-in-out infinite;
+    }
+    .platform-hero-lava-blob-3 {
+      width: 240px;
+      height: 240px;
+      background: rgba(122, 143, 168, 0.45);
+      bottom: -60px;
+      left: 30%;
+      animation: lava-float-3 6.5s ease-in-out infinite;
+    }
+    .platform-hero-lava-blob-4 {
+      width: 200px;
+      height: 200px;
+      background: rgba(42, 53, 68, 0.85);
+      bottom: 10%;
+      right: 25%;
+      animation: lava-float-4 9s ease-in-out infinite;
+    }
+    @keyframes lava-float-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(120px, 80px) scale(1.2); }
+      66% { transform: translate(-70px, 100px) scale(0.9); }
+    }
+    @keyframes lava-float-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-140px, -80px) scale(0.85); }
+      66% { transform: translate(-100px, 120px) scale(1.15); }
+    }
+    @keyframes lava-float-3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(100px, -100px) scale(1.25); }
+    }
+    @keyframes lava-float-4 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-110px, 80px) scale(0.85); }
+    }
+    .platform-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+    .platform-hero-eyebrow {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .platform-name {
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .platform-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+    .platform-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .platform-badge {
+      padding: 0.28rem 0.65rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      background: var(--pill-model-bg);
+      border: 1px solid var(--pill-model-border);
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+    .platform-hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+    }
+    .platform-summary {
+      font-size: var(--font-body);
+      line-height: var(--line-body);
+      color: var(--text-muted);
+      max-width: 48ch;
+    }
+    .platform-best-for {
+      flex-shrink: 0;
+      padding: 0.85rem 1.1rem 0.85rem 1.25rem;
+      background: var(--card-bg-elevated);
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--accent);
+      box-shadow: var(--shadow-section);
+    }
+    .platform-best-for-label {
+      font-size: 0.625rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+    .platform-best-for-text {
+      font-size: var(--font-body-sm);
+      color: var(--text);
+      line-height: var(--line-tight);
+    }
+
+    /* Sticky sub-navigation */
+    .sub-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, var(--card-bg) 0%, var(--surface) 100%);
+      border-bottom: 1px solid var(--card-border-strong);
+      padding: 0.75rem 1.5rem;
+      box-shadow: var(--shadow-sticky);
+    }
+    .sub-nav-inner {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+    .sub-nav a {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: color 0.2s ease-out, background 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    .sub-nav a:hover { color: var(--text); background: var(--accent-soft); }
+    .sub-nav a:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(125, 159, 196, 0.4); }
+    .sub-nav a:active { background: rgba(125, 159, 196, 0.2); }
+
+    /* Content */
+    .content {
+      flex: 1;
+      padding: var(--section-gap-lg) 1.5rem 4rem;
+      overflow-x: hidden;
+      background: var(--surface);
+    }
+    .content-inner {
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    /* Content sections */
+    .content-section {
+      margin-bottom: var(--section-gap-lg);
+      padding-bottom: var(--section-gap-lg);
+      border-bottom: 1px solid var(--card-border);
+      scroll-margin-top: 100px;
+    }
+    .content-section:last-of-type {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Quick stats - profile metadata cards */
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: var(--section-gap-lg);
+    }
+    .stat-card {
+      background: var(--card-bg-elevated);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--card-border-strong);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease-out, box-shadow 0.22s ease-out;
+    }
+    .stat-card:not(:hover) {
+      border-top-color: rgba(255, 255, 255, 0.04);
+    }
+    .stat-card:hover {
+      border-color: rgba(58, 74, 98, 0.9);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .stat-card .label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .stat-card .value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Section titles - clear hierarchy */
+    .section-title {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: 0.6rem;
+      padding-left: 0.75rem;
+      border-bottom: 1px solid var(--card-border);
+      border-left: 2px solid var(--accent-teal);
+      margin-bottom: 1rem;
+    }
+
+    /* Cards - high contrast from page background */
+    .card {
+      background: var(--card-bg-elevated);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      border: 1px solid var(--card-border-strong);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease-out, box-shadow 0.22s ease-out;
+    }
+    .card:not(:hover) {
+      border-top-color: rgba(255, 255, 255, 0.04);
+    }
+    .card:hover {
+      border-color: rgba(58, 74, 98, 0.9);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .card h2 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    .card p, .card li {
+      font-size: var(--font-body);
+      color: var(--text-muted);
+      line-height: var(--line-body);
+    }
+    .card ul { margin-left: 1.25rem; }
+    .card li { margin-bottom: 0.4rem; }
+
+    /* Card labels - muted metadata */
+    .card-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .card-label:first-of-type { margin-top: 0; }
+
+    /* Strengths - subtle bullets */
+    .strengths { list-style: none; margin-left: 0; }
+    .strengths li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .strengths li::before {
+      content: "·";
+      color: var(--text-light);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Tags - consistent, subtle outline */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      padding: 0.28rem 0.65rem;
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid var(--pill-outline-border);
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+
+    /* Section grids - only where they improve readability */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* About Tubi + Key Highlights - editorial two-column */
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .about-card .card-body {
+      font-size: var(--font-body);
+      line-height: var(--line-body);
+      color: var(--text-muted);
+      max-width: 40ch;
+    }
+    .highlights-card .highlights-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .highlights-card .highlights-list li {
+      padding: 0.5rem 0 0.5rem 1rem;
+      font-size: var(--font-body);
+      color: var(--text-muted);
+      line-height: var(--line-tight);
+      position: relative;
+    }
+    .highlights-card .highlights-list li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* Content Identity - curated content profile */
+    .content-identity .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .content-category {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1.25rem;
+      border: 1px solid var(--card-border-strong);
+      box-shadow: var(--shadow-card);
+      min-height: 140px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .content-category-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .content-category-desc {
+      font-size: var(--font-body-sm);
+      color: var(--text-muted);
+      line-height: var(--line-tight);
+      margin-bottom: 0.6rem;
+      flex: 1;
+    }
+    .content-category-note {
+      font-size: var(--font-body-sm);
+      color: var(--text-light);
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+    }
+    .content-category:hover {
+      border-color: rgba(58, 74, 98, 0.9);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .content-category-tag {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: var(--accent-violet);
+      background: var(--pill-meta-bg);
+      border: 1px solid var(--pill-meta-border);
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    /* Ad Opportunities - B2B product offering */
+    .ad-opportunities .ad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .ad-format {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1.25rem;
+      border: 1px solid var(--card-border-strong);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease-out, box-shadow 0.22s ease-out;
+      display: flex;
+      flex-direction: column;
+    }
+    .ad-format-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .ad-format-desc {
+      font-size: var(--font-body-sm);
+      color: var(--text-muted);
+      line-height: var(--line-tight);
+      margin-bottom: 0.75rem;
+    }
+    .ad-format-label {
+      font-size: var(--font-label);
+      font-weight: 500;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+    .ad-format-value {
+      font-size: var(--font-body-sm);
+      color: var(--text-muted);
+      line-height: var(--line-tight);
+      margin-bottom: 0.6rem;
+    }
+    .ad-format-value:last-of-type { margin-bottom: 0.5rem; }
+    .ad-format:hover {
+      border-color: rgba(58, 74, 98, 0.9);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .ad-format-tag {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: var(--accent-violet);
+      background: var(--pill-meta-bg);
+      border: 1px solid var(--pill-meta-border);
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    /* Audience Snapshot - modular cards */
+    .audience-snapshot .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .audience-module {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--card-border-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .audience-module-label {
+      font-size: var(--font-label);
+      font-weight: 500;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .audience-module-value {
+      font-size: var(--font-body);
+      font-weight: 500;
+      color: var(--text);
+      line-height: var(--line-tight);
+    }
+
+    /* Advertiser Fit Assessment - neutral two-card */
+    .fit-assessment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .fit-assessment .fit-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--card-border-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .fit-assessment .fit-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .fit-assessment .fit-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .fit-assessment .fit-card li {
+      font-size: var(--font-body);
+      color: var(--text-muted);
+      line-height: var(--line-body);
+      padding: 0.4rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .fit-assessment .fit-card li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--text-light);
+    }
+
+    /* Page footer */
+    .page-footer {
+      margin-top: 3rem;
+      padding: 2rem 0;
+    }
+    .page-footer-inner {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+    .page-footer .footer-name {
+      font-size: var(--font-body-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .page-footer .footer-tagline {
+      font-size: var(--font-label);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 900px) {
+      .about-highlights { grid-template-columns: 1fr; }
+      .section-grid { grid-template-columns: 1fr; }
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; padding: 1rem; }
+      .sidebar nav { display: flex; flex-wrap: wrap; padding: 0.5rem; }
+      .sidebar nav a { padding: 0.5rem 0.75rem; }
+      .content-identity .content-grid { grid-template-columns: repeat(2, 1fr); }
+      .ad-opportunities .ad-grid { grid-template-columns: repeat(2, 1fr); }
+      .audience-snapshot .audience-grid { grid-template-columns: repeat(2, 1fr); }
+      .fit-assessment { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .content-identity .content-grid { grid-template-columns: 1fr; }
+      .ad-opportunities .ad-grid { grid-template-columns: 1fr; }
+      .audience-snapshot .audience-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .platform-hero { padding: 1.75rem 1rem 2rem; }
+      .platform-name { font-size: 2rem; }
+      .platform-hero-bottom { grid-template-columns: 1fr; gap: 1.25rem; }
+      .about-card .card-body { max-width: none; }
+      .quick-stats { grid-template-columns: repeat(2, 1fr); }
+      .sub-nav { padding: 0.6rem 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .sub-nav-inner {
+        flex-wrap: nowrap;
+        padding: 0 1rem;
+        gap: 0.15rem;
+        min-width: max-content;
+        margin: 0;
+      }
+      .sub-nav a {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .content-section { scroll-margin-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <a href="index.html" style="text-decoration: none; color: inherit;">
+          <div class="name">The Streaming Platform Index</div>
+          <div class="tagline">Digital Advertising & Ad Tech</div>
+        </a>
+      </div>
+      <div class="sidebar-badge">Media Buyer · Advertiser</div>
+      <nav>
+        <div class="nav-group">
+          <div class="nav-group-label">Explore</div>
+          <a href="index.html">Overview</a>
+          <a href="publisher-network.html">Web of Ad Tech</a>
+          <a href="streaming-platforms.html" class="parent" aria-current="location">Streaming Platforms</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Learn</div>
+          <a href="#">Ad Formats</a>
+          <a href="#">Measurement</a>
+          <a href="#">Programmatic</a>
+          <a href="#">Glossary</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Info</div>
+          <a href="#">About</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar">U</div>
+        <div class="user">Media Buyer</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <!-- TEMPLATE: Duplicate this file for each platform. Swap content in the sections below. Keep structure and styling unchanged. -->
+      <!-- ========== PLATFORM HEADER ==========
+           SWAP: platform name (h1), subtitle, badges, summary, best-for text
+           Optional: add platform logo in hero if needed; hero background uses lava lamp (site colors) -->
+      <header class="platform-hero">
+        <div class="platform-hero-lava" aria-hidden="true">
+          <div class="platform-hero-lava-blob platform-hero-lava-blob-1"></div>
+          <div class="platform-hero-lava-blob platform-hero-lava-blob-2"></div>
+          <div class="platform-hero-lava-blob platform-hero-lava-blob-3"></div>
+          <div class="platform-hero-lava-blob platform-hero-lava-blob-4"></div>
+        </div>
+        <div class="platform-hero-inner">
+          <div class="platform-hero-eyebrow">Platform Profile</div>
+          <h1 class="platform-name">Paramount+</h1>
+          <p class="platform-subtitle">CBS, Paramount, Showtime streaming with sports, news, and entertainment</p>
+          <div class="platform-badges">
+            <span class="platform-badge">SVOD</span>
+            <span class="platform-badge">Ad-Supported Tier</span>
+            <span class="platform-badge">Sports</span>
+            <span class="platform-badge">US + International</span>
+          </div>
+          <div class="platform-hero-bottom">
+            <p class="platform-summary">Paramount Global streamer. 67M+ subs. CBS, Paramount, Showtime. Ad-supported Essential tier. Sports, news, entertainment.</p>
+            <div class="platform-best-for">
+              <div class="platform-best-for-label">Best For</div>
+              <div class="platform-best-for-text">Sports, news, broad entertainment, CBS audience</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="sub-nav" aria-label="Page sections">
+        <div class="sub-nav-inner">
+          <a href="#overview">Overview</a>
+          <a href="#audience">Audience</a>
+          <a href="#content">Content</a>
+          <a href="#ad-opportunities">Ad Opportunities</a>
+          <a href="#viewer-experience">Viewer Experience</a>
+          <a href="#fit-assessment">Fit Assessment</a>
+        </div>
+      </nav>
+
+      <div class="content">
+        <div class="content-inner">
+          <!-- ========== PLATFORM QUICK STATS ==========
+               SWAP PER PLATFORM: all .value content (Owner, Launch Year, Business Model, MAUs, Markets, Ad-Supported) -->
+          <section class="quick-stats">
+            <div class="stat-card">
+              <div class="label">Owner</div>
+              <div class="value">Paramount Global</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Launch Year</div>
+              <div class="value">2021</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Business Model</div>
+              <div class="value">SVOD + Ad-Supported</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">MAUs</div>
+              <div class="value">67M+ subscribers</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Primary Markets</div>
+              <div class="value">US, LATAM, International</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Ad-Supported</div>
+              <div class="value">Yes</div>
+            </div>
+          </section>
+
+          <!-- ========== PLATFORM SUMMARY ==========
+               SWAP PER PLATFORM: .card-body text, highlights list items -->
+          <section id="overview" class="content-section about-highlights">
+            <div class="card about-card">
+              <h2>At a Glance</h2>
+              <p class="card-body">Paramount Global streamer. CBS, Paramount, Showtime. NFL, Champions League. News. Ad-supported Essential tier.</p>
+            </div>
+            <div class="card highlights-card">
+              <h2>Highlights</h2>
+              <ul class="highlights-list">
+                <li>CBS, Paramount, Showtime</li>
+                <li>NFL, Champions League, sports</li>
+                <li>CBS News, 60 Minutes</li>
+                <li>Ad-supported tier</li>
+                <li>US + international</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ========== AUDIENCE SNAPSHOT ==========
+               SWAP PER PLATFORM: all .audience-module-value content (Age, Gender, Income, Household, Diversity, Behavior)
+               Add/remove audience-module blocks if platform has different audience attributes -->
+          <section id="audience" class="content-section">
+            <div class="card audience-snapshot">
+              <h2>Audience</h2>
+              <div class="audience-grid">
+                <div class="audience-module">
+                  <div class="audience-module-label">Age</div>
+                  <div class="audience-module-value">25–54, CBS audience</div>
+                </div>
+                <div class="audience-module">
+                  <div class="audience-module-label">Gender</div>
+                  <div class="audience-module-value">Balanced, sports skews male</div>
+                </div>
+                <div class="audience-module">
+                  <div class="audience-module-label">Income</div>
+                  <div class="audience-module-value">Mid to upper-mid</div>
+                </div>
+                <div class="audience-module">
+                  <div class="audience-module-label">Household</div>
+                  <div class="audience-module-value">Sports fans, news viewers</div>
+                </div>
+                <div class="audience-module">
+                  <div class="audience-module-label">Diversity</div>
+                  <div class="audience-module-value">US + LATAM + intl</div>
+                </div>
+                <div class="audience-module">
+                  <div class="audience-module-label">Behavior</div>
+                  <div class="audience-module-value">Live sports, news, entertainment</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== CONTENT IDENTITY ==========
+               SWAP PER PLATFORM: content categories (add/remove .content-category blocks)
+               Each block: content-category-title, content-category-desc, content-category-note, content-category-tag -->
+          <section id="content" class="content-section">
+            <div class="card content-identity">
+              <h2>Content Mix</h2>
+              <div class="content-grid">
+                <div class="content-category">
+                  <div class="content-category-title">Sports</div>
+                  <p class="content-category-desc">NFL, Champions League.</p>
+                  <div class="content-category-note">Male skew, live.</div>
+                  <span class="content-category-tag">Key differentiator</span>
+                </div>
+                <div class="content-category">
+                  <div class="content-category-title">CBS</div>
+                  <p class="content-category-desc">Broadcast, news, drama.</p>
+                  <div class="content-category-note">Broad reach.</div>
+                  <span class="content-category-tag">Core</span>
+                </div>
+                <div class="content-category">
+                  <div class="content-category-title">Paramount</div>
+                  <p class="content-category-desc">Movies, originals.</p>
+                  <div class="content-category-note">Entertainment.</div>
+                  <span class="content-category-tag">Core</span>
+                </div>
+                <div class="content-category">
+                  <div class="content-category-title">Showtime</div>
+                  <p class="content-category-desc">Premium drama, limited ads.</p>
+                  <div class="content-category-note">Premium tier.</div>
+                  <span class="content-category-tag">Premium</span>
+                </div>
+                <div class="content-category">
+                  <div class="content-category-title">News</div>
+                  <p class="content-category-desc">CBS News, 60 Minutes.</p>
+                  <div class="content-category-note">Live, broad.</div>
+                  <span class="content-category-tag">Core</span>
+                </div>
+                <div class="content-category">
+                  <div class="content-category-title">Kids</div>
+                  <p class="content-category-desc">Nickelodeon content.</p>
+                  <div class="content-category-note">Families, CPG.</div>
+                  <span class="content-category-tag">Add-on</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== AD OPPORTUNITIES ==========
+               SWAP PER PLATFORM: ad formats (add/remove .ad-format blocks)
+               Each block: ad-format-name, ad-format-desc, advertiser benefit, viewer experience, ad-format-tag -->
+          <section id="ad-opportunities" class="content-section">
+            <div class="card ad-opportunities">
+              <h2>Ad Formats</h2>
+              <div class="ad-grid">
+                <div class="ad-format">
+                  <div class="ad-format-name">Pre-Roll</div>
+                  <p class="ad-format-desc">Before content starts.</p>
+                  <div class="ad-format-label">Advertiser benefit</div>
+                  <div class="ad-format-value">First impression, high completion.</div>
+                  <div class="ad-format-label">Viewer</div>
+                  <div class="ad-format-value">Brief break, expected.</div>
+                  <span class="ad-format-tag">Awareness · Consideration</span>
+                </div>
+                <div class="ad-format">
+                  <div class="ad-format-name">Mid-Roll</div>
+                  <p class="ad-format-desc">Natural break points mid-content.</p>
+                  <div class="ad-format-label">Advertiser benefit</div>
+                  <div class="ad-format-value">Extended reach in long sessions.</div>
+                  <div class="ad-format-label">Viewer</div>
+                  <div class="ad-format-value">Chapter/scene breaks.</div>
+                  <span class="ad-format-tag">Reach · Frequency</span>
+                </div>
+                <div class="ad-format">
+                  <div class="ad-format-name">Pause Ads</div>
+                  <p class="ad-format-desc">Displayed when viewer pauses.</p>
+                  <div class="ad-format-label">Advertiser benefit</div>
+                  <div class="ad-format-value">Captive attention, strong recall.</div>
+                  <div class="ad-format-label">Viewer</div>
+                  <div class="ad-format-value">Pause overlay, non-intrusive.</div>
+                  <span class="ad-format-tag">Consideration · Conversion</span>
+                </div>
+                <div class="ad-format">
+                  <div class="ad-format-name">Binge Ads</div>
+                  <p class="ad-format-desc">Sequential across episodes.</p>
+                  <div class="ad-format-label">Advertiser benefit</div>
+                  <div class="ad-format-value">Storytelling, message build.</div>
+                  <div class="ad-format-label">Viewer</div>
+                  <div class="ad-format-value">Marathon-view flow.</div>
+                  <span class="ad-format-tag">Brand Building</span>
+                </div>
+                <div class="ad-format">
+                  <div class="ad-format-name">Branded Integrations</div>
+                  <p class="ad-format-desc">Native in-content placements.</p>
+                  <div class="ad-format-label">Advertiser benefit</div>
+                  <div class="ad-format-value">Premium, contextual, less fatigue.</div>
+                  <div class="ad-format-label">Viewer</div>
+                  <div class="ad-format-value">Feels native.</div>
+                  <span class="ad-format-tag">Consideration · Premium</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== VIEWER EXPERIENCE ==========
+               SWAP PER PLATFORM: paragraph text (device availability, ad placement, signup/payment requirements) -->
+          <section id="viewer-experience" class="content-section">
+            <div class="card">
+              <h2>Viewer Experience</h2>
+              <p>CTV, mobile, web. Subscription required. Essential tier has limited ads (pre-roll, mid-roll). Premium tier ad-free.</p>
+            </div>
+          </section>
+
+          <!-- ========== ADVERTISER FIT ASSESSMENT ==========
+               SWAP PER PLATFORM: Best For list items, Considerations list items -->
+          <section id="fit-assessment" class="content-section">
+            <div class="card">
+              <h2>Advertiser Fit</h2>
+              <div class="fit-assessment">
+                <div class="fit-card">
+                  <h3>Best For</h3>
+                  <ul>
+                    <li>NFL, sports campaigns</li>
+                    <li>CBS audience reach</li>
+                    <li>News adjacency</li>
+                    <li>International scale</li>
+                    <li>Broad entertainment</li>
+                  </ul>
+                </div>
+                <div class="fit-card">
+                  <h3>Considerations</h3>
+                  <ul>
+                    <li>Subscription required</li>
+                    <li>Limited ads (Essential tier)</li>
+                    <li>Premium tier ad-free</li>
+                    <li>Sports rights vary by region</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <div class="page-footer-inner">
+              <div class="footer-name">The Streaming Platform Index</div>
+              <div class="footer-tagline">CTV platform insights for advertisers and media buyers</div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
